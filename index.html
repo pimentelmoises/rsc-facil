@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>App RSC-PCCTAE</title>
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0056b3">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Light Theme */
+            --bg-body: #f4f5f7;
+            --bg-surface: #ffffff;
+            --primary: #0056b3;
+            --primary-light: #e6f0fa;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --sheet-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme */
+            --bg-body: #111827;
+            --bg-surface: #1f2937;
+            --primary: #3b82f6;
+            --primary-light: #1e3a8a;
+            --success: #34d399;
+            --success-light: #065f46;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+            --sheet-shadow: 0 -10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        body { background-color: var(--bg-body); color: var(--text-main); transition: background-color 0.3s; overflow-x: hidden; }
+
+        /* Container Limitador para Desktop (Simulando App) */
+        .app-container {
+            max-width: 480px;
+            margin: 0 auto;
+            background-color: var(--bg-body);
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* App Bar */
+        header {
+            background-color: var(--bg-surface);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .app-title h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+        .app-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        
+        .theme-toggle {
+            background: var(--bg-body);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 18px; cursor: pointer;
+        }
+
+        /* Navegação Horizontal (Tabs) - ATUALIZADO PARA QUEBRAR LINHA */
+        .tabs-container {
+            background-color: var(--bg-surface);
+            padding: 10px 20px 0 20px;
+            display: flex;
+            flex-wrap: wrap; /* Faz os botões caírem para a linha de baixo se não couberem */
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            background: transparent; border: none;
+            color: var(--text-muted);
+            font-size: 13px; /* Fonte levemente menor para encaixar melhor */
+            font-weight: 600;
+            padding: 8px 5px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+        /* Área de Conteúdo */
+        main { padding: 20px; padding-bottom: 120px; }
+        
+        .tab-content { display: none; animation: fadeIn 0.3s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Cabeçalho do Requisito (Texto Explicativo) */
+        .req-header {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.4;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--bg-surface);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--card-shadow);
+        }
+        .req-header i { color: var(--primary); font-size: 18px; margin-top: 2px; }
+
+        /* Cards de Atividade */
+        .item-card {
+            background-color: var(--bg-surface);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        .item-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+        .item-desc { font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--text-main); }
+        .item-badge { background-color: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 8px; border-radius: 8px; white-space: nowrap; height: fit-content; }
+        
+        .item-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 12px; }
+        .item-medida { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
+        
+        /* Stepper de Quantidade */
+        .stepper { display: flex; align-items: center; background-color: var(--bg-body); border-radius: 12px; padding: 4px; }
+        .stepper button {
+            background: var(--bg-surface); border: none; color: var(--text-main);
+            width: 32px; height: 32px; border-radius: 8px;
+            font-size: 18px; font-weight: bold; cursor: pointer;
+            display: flex; justify-content: center; align-items: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .stepper button:active { transform: scale(0.95); }
+        .stepper input {
+            width: 40px; text-align: center; border: none;
+            background: transparent; color: var(--text-main);
+            font-size: 16px; font-weight: 700; pointer-events: none;
+        }
+
+        /* Bottom Sheet (Resumo) */
+        .bottom-sheet {
+            position: fixed; bottom: 0; width: 100%; max-width: 480px;
+            background-color: var(--bg-surface);
+            border-top-left-radius: 24px; border-top-right-radius: 24px;
+            box-shadow: var(--sheet-shadow);
+            z-index: 50; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(calc(100% - 90px));
+        }
+        .bottom-sheet.expanded { transform: translateY(0); }
+        
+        .sheet-header {
+            padding: 20px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; position: relative;
+        }
+        .sheet-header::before {
+            content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+            width: 40px; height: 4px; border-radius: 2px; background-color: var(--border-color);
+        }
+        
+        .main-result { display: flex; flex-direction: column; }
+        .result-label { font-size: 12px; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+        .result-level { font-size: 24px; font-weight: 800; color: var(--primary); display: flex; align-items: baseline; gap: 8px; }
+        
+        .mini-stats { display: flex; gap: 20px; text-align: right; }
+        .mini-stat-val { font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .mini-stat-lbl { font-size: 11px; color: var(--text-muted); }
+
+        .sheet-content { padding: 0 20px 20px 20px; border-top: 1px solid var(--border-color); }
+        
+        .progress-list { margin-top: 15px; display: flex; flex-direction: column; gap: 12px; }
+        .progress-item { display: flex; justify-content: space-between; align-items: center; background-color: var(--bg-body); padding: 12px 16px; border-radius: 12px; }
+        .p-level { font-size: 14px; font-weight: 700; width: 60px; }
+        .p-req { font-size: 12px; color: var(--text-muted); display: flex; gap: 10px; }
+        .p-req span { background: var(--bg-surface); padding: 2px 6px; border-radius: 4px; border: 1px solid var(--border-color); }
+        .p-status i { font-size: 18px; color: var(--border-color); }
+        .p-status i.active { color: var(--success); }
+
+        @media (min-width: 481px) {
+            .bottom-sheet { left: 50%; transform: translate(-50%, calc(100% - 90px)); }
+            .bottom-sheet.expanded { transform: translate(-50%, 0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="app-title">
+            <h1>RSC Fácil</h1>
+            <p>Calculadora PCCTAE</p>
+        </div>
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <i class="fa-solid fa-moon" id="theme-icon"></i>
+        </button>
+    </header>
+
+    <div class="tabs-container" id="tabs-menu">
+        <button class="tab-btn active" onclick="openTab('req-I')">Requisito I</button>
+        <button class="tab-btn" onclick="openTab('req-II')">Requisito II</button>
+        <button class="tab-btn" onclick="openTab('req-III')">Requisito III</button>
+        <button class="tab-btn" onclick="openTab('req-IV')">Requisito IV</button>
+        <button class="tab-btn" onclick="openTab('req-V')">Requisito V</button>
+        <button class="tab-btn" onclick="openTab('req-VI')">Requisito VI</button>
+    </div>
+
+    <main id="app-content">
+        </main>
+
+    <div class="bottom-sheet" id="bottomSheet">
+        <div class="sheet-header" onclick="toggleSheet()">
+            <div class="main-result">
+                <span class="result-label">Nível Alcançado</span>
+                <span class="result-level" id="res-nivel">Nenhum</span>
+            </div>
+            <div class="mini-stats">
+                <div>
+                    <div class="mini-stat-val" id="res-pts">0.0</div>
+                    <div class="mini-stat-lbl">PONTOS</div>
+                </div>
+                <div>
+                    <div class="mini-stat-val" id="res-criterios">0</div>
+                    <div class="mini-stat-lbl">ATIVIDADES</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="sheet-content">
+            <div style="font-size: 13px; color: var(--text-muted); margin-top: 10px;">
+                <i class="fa-solid fa-circle-info"></i> Toque para expandir/recolher
+            </div>
+            <div class="progress-list">
+                <div class="progress-item">
+                    <span class="p-level">RSC I</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/10 pts</span>
+                        <span><b class="val-crit">0</b>/1 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-1"></i></span>
+                </div>
+                <div class="progress-item">
+                    <span class="p-level">RSC II</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/15 pts</span>
+                        <span><b class="val-crit">0</b>/2 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-2"></i></span>
+                </div>
+                <div class="progress-item">
+                    <span class="p-level">RSC III</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/25 pts</span>
+                        <span><b class="val-crit">0</b>/2 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-3"></i></span>
+                </div>
+                <div class="progress-item">
+                    <span class="p-level">RSC IV</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/30 pts</span>
+                        <span><b class="val-crit">0</b>/3 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-4"></i></span>
+                </div>
+                <div class="progress-item">
+                    <span class="p-level">RSC V</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/52 pts</span>
+                        <span><b class="val-crit">0</b>/5 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-5"></i></span>
+                </div>
+                <div class="progress-item">
+                    <span class="p-level">RSC VI</span>
+                    <div class="p-req">
+                        <span><b class="val-pts">0</b>/75 pts</span>
+                        <span><b class="val-crit">0</b>/7 ativ</span>
+                    </div>
+                    <span class="p-status"><i class="fa-solid fa-circle-check" id="check-6"></i></span>
+                </div>
+            </div>
+            
+            <button onclick="limparCalculo()" style="width: 100%; margin-top: 20px; padding: 15px; border-radius: 12px; background: transparent; border: 1px solid var(--border-color); color: var(--text-main); font-weight: 600; font-size: 14px; cursor: pointer;">
+                <i class="fa-solid fa-rotate-left"></i> Limpar Dados
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const db = [
+        { id: "I", titulo: "Participação em grupos, comissões, comitês, núcleos ou representações", itens: [
+            { num: 1, desc: "Exercício do mandato como membro de conselhos superiores e conselhos de unidades e órgãos colegiados das instituições federais de ensino.", med: "Por ano ou fração acima de 6 meses", pts: 3 },
+            { num: 2, desc: "Coordenação ou presidência de núcleos, representações, grupos de trabalho ou similares, comissões ou comitês previstos no âmbito da administração pública, regularmente instituídos, ou reconhecidos pelo órgão ou pela entidade.", med: "Por designação", pts: 4.5 },
+            { num: 3, desc: "Participação como membro de núcleos, representações, grupos de trabalho ou similares, comissões ou comitês previstos no âmbito da administração pública, regularmente instituídos.", med: "Por designação", pts: 3 },
+            { num: 4, desc: "Participação como defensor dativo ou como membro de equipe designada em processos de apuração de materialidade e responsabilidade, como sindicância, processo administrativo disciplinar e tomada de contas especial.", med: "Por designação", pts: 15 },
+            { num: 5, desc: "Atuação em atividades de organização, fiscalização, execução de exame de seleção, vestibular ou concursos.", med: "Por designação", pts: 4.5 },
+            { num: 6, desc: "Atuação em atividades de elaboração, revisão ou correção de provas de exame de seleção, vestibular ou concursos.", med: "Por designação", pts: 3 },
+            { num: 7, desc: "Exercício de mandato em entidade sindical representativa da categoria.", med: "Por ano ou fração acima de 6 meses", pts: 1.5 },
+            { num: 8, desc: "Participação como membro em programas ou projetos de políticas públicas externas à instituição.", med: "Por designação", pts: 3 },
+            { num: 9, desc: "Representação legal da instituição ou responsabilidade técnica em órgãos de fiscalização, controle e regulação, ou em qualquer outra entidade pública.", med: "Por designação", pts: 7.5 },
+            { num: 10, desc: "Trabalho desenvolvido em órgãos estatais ou paraestatais, escolas de governo, agências reguladoras e organismos internacionais.", med: "Por produto", pts: 4.5 }
+        ]},
+        { id: "II", titulo: "Projetos institucionais, gestão, apoio ao ensino, à pesquisa, extensão, inovação e assistência especializada", itens: [
+            { num: 1, desc: "Coordenação de projetos institucionais (ensino, pesquisa, extensão, gestão e inovação).", med: "Por projeto", pts: 7.5 },
+            { num: 2, desc: "Participação em atividades técnicas ou especializadas em projetos, incluindo a elaboração de projetos pedagógicos, programas ou ações institucionais (ensino, pesquisa, extensão, gestão e inovação).", med: "Por projeto", pts: 4.5 },
+            { num: 3, desc: "Participação em comissão/conselho editorial de livros, revistas, publicações científicas ou outras publicações acadêmicas.", med: "Por mandato", pts: 7.5 },
+            { num: 4, desc: "Participação em atividade de cooperação técnica interinstitucional em projetos institucionais.", med: "Por projeto", pts: 3 },
+            { num: 5, desc: "Participação em atividades de orientação, tutoria, preceptoria ou supervisão.", med: "Por designação", pts: 3 },
+            { num: 6, desc: "Participação em atividades de produção/reformulação de material acessível, técnico de referência (manuais, roteiros técnicos).", med: "Por produto", pts: 3 },
+            { num: 7, desc: "Participação em atividade de avaliação de trabalho ou atuação como jurado em eventos acadêmicos, científicos, culturais, esportivos e técnicos.", med: "Por evento", pts: 3 },
+            { num: 8, desc: "Participação em atividade institucional de produção audiovisual, artística, exposição, podcast ou outras formas de presentation.", med: "Por projeto", pts: 3 },
+            { num: 9, desc: "Participação em programas de formação continuada ou ações de desenvolvimento de competências, desde que não utilizada para fins de aceleração da promoção na carreira, com carga horária mínima de 10 horas.", med: "Por capacitação", pts: 3 },
+            { num: 10, desc: "Desempenho de atividade técnica de natureza especializada, com contribuição institucional relevante na área de atuação.", med: "Por ano ou fração acima de 6 meses", pts: 1 },
+            { num: 11, desc: "Participação em congresso, simpósio, fórum, conferência, colóquio, mesa-redonda, workshop, seminário, mostra/feira, treinamento, atividades de apoio técnico, ações de campo, saídas pedagógicas, eventos científicos/esportivos/artísticos/culturais/sindicais (carga horária mínima de 4h).", med: "Por evento", pts: 1 }
+        ]},
+        { id: "III", titulo: "Prêmio de mérito profissional ou acadêmico, comendas, homenagens e menções honrosas", itens: [
+            { num: 1, desc: "Recebimento de reconhecimento, menção honrosa ou premiação de âmbito internacional.", med: "Por prêmio", pts: 20 },
+            { num: 2, desc: "Recebimento de reconhecimento, menção honrosa ou premiação de âmbito nacional.", med: "Por prêmio", pts: 15 },
+            { num: 3, desc: "Recebimento de reconhecimento, menção honrosa ou premiação de âmbito local ou institucional, formalmente instituídos.", med: "Por prêmio", pts: 7.5 }
+        ]},
+        { id: "IV", titulo: "Designação para assunção de responsabilidades técnico-administrativas ou especializadas", itens: [
+            { num: 1, desc: "Atuação diferenciada em atividades de execução/operação, desenvolvimento, colaboração nos sistemas estruturantes da administração pública.", med: "Por Sistema", pts: 4.5 },
+            { num: 2, desc: "Elaboração de projeto básico ou de termo de referência, ou participação como membro da equipe de planejamento da contratação.", med: "Por designação", pts: 3 },
+            { num: 3, desc: "Exercício de atividades de gestão ou fiscalização de contratos de aquisição, serviços, convênios e acordos ou instrumentos correlatos.", med: "Por designação", pts: 4.5 },
+            { num: 4, desc: "Exercício de atividades relacionadas a licitação e a respectivas excepcionalidades.", med: "Por ano ou fração acima de seis meses", pts: 3 },
+            { num: 5, desc: "Participação em atividades de apoio técnico especializado em políticas, programas e ações de promoção na área de saúde humana, animal e ambiente, de acessibilidade ou diversidade.", med: "Por ano ou fração acima de seis meses", pts: 3 },
+            { num: 6, desc: "Atuação em ambientes ou processos que demandem condições especiais de segurança, cuidado ou conformidade", med: "Por ano ou fração acima de seis meses", pts: 3 },
+            { num: 7, desc: "Atuação diferenciada em sistemas ou processos de trabalho institucionais no âmbito do ensino, pesquisa, extensão, gestão e inovação.", med: "Por designação", pts: 3 },
+            { num: 8, desc: "Atuação como responsável formal por setor ou unidade, formalmente designado.", med: "Por ano ou fração acima de seis meses", pts: 4.5 }
+        ]},
+        { id: "V", titulo: "Exercício de funções, cargo de direção e de assessoramento institucionais", itens: [
+            { num: 1, desc: "Exercício de Cargo de Direção (CD-02) ou equivalente como TITULAR.", med: "Por ano ou fração acima de seis meses", pts: 9 },
+            { num: 2, desc: "Exercício de Cargo de Direção (CD-02) ou equivalente como SUBSTITUTO.", med: "Por ano ou fração acima de seis meses", pts: 4.5 },
+            { num: 3, desc: "Exercício de Cargo de Direção (CD-03 e 04) ou equivalente como TITULAR.", med: "Por ano ou fração acima de seis meses", pts: 7.5 },
+            { num: 4, desc: "Exercício de Cargo de Direção (CD-03 e 04) ou equivalente como SUBSTITUTO.", med: "Por ano ou fração acima de seis meses", pts: 3 },
+            { num: 5, desc: "Exercício de Função Gratificada (FG-01 e 02) ou equivalente como TITULAR.", med: "Por ano ou fração acima de seis meses", pts: 4.5 },
+            { num: 6, desc: "Exercício de Função Gratificada (FG-01 e 02) ou equivalente como SUBSTITUTO.", med: "Por ano ou fração acima de seis meses", pts: 1.5 },
+            { num: 7, desc: "Exercício de Função Gratificada (a partir da FG-03) ou equivalente como TITULAR.", med: "Por ano ou fração acima de seis meses", pts: 3 },
+            { num: 8, desc: "Exercício de Função Gratificada (a partir da FG-03) ou equivalente como SUBSTITUTO.", med: "Por ano ou fração acima de seis meses", pts: 1 }
+        ]},
+        { id: "VI", titulo: "Produção, prospecção e difusão de conhecimento científico ou técnico", itens: [
+            { num: 1, desc: "Carta Patente.", med: "Por patente", pts: 30 },
+            { num: 2, desc: "Participação no desenvolvimento de protótipos, depósitos ou registros de propriedade intelectual ou privilégio de invenção.", med: "Por projeto", pts: 25 },
+            { num: 3, desc: "Participação em transferência de tecnologia, licenciamento ou exploração de ativo tecnológico, como autor ou inventor.", med: "Por produto", pts: 20 },
+            { num: 4, desc: "Conclusão de curso de educação formal superior ao exigido para o ingresso no cargo de que é titular e que não seja utilizado para percepção do atual nível de Incentivo a Qualificação - IQ.", med: "Por curso", pts: 15 },
+            { num: 5, desc: "Participação na implantação ou desenvolvimento de produto, projeto, processo, técnica ou tecnologia de interesse institucional.", med: "Por produto", pts: 15 },
+            { num: 6, desc: "Certificação profissional por órgão ou entidade competente demonstrando domínio de conhecimento técnico na área de atuação.", med: "Por certificado", pts: 15 },
+            { num: 7, desc: "Atuação em atividade de liderança ou vice-liderança de grupo de pesquisa ou extensão registrada.", med: "Por grupo de pesquisa", pts: 7.5 },
+            { num: 8, desc: "Participação como membro em grupo de pesquisa devidamente registrado em órgão ou sistema oficial de reconhecimento institucional.", med: "Por projeto", pts: 3 },
+            { num: 9, desc: "Aprovação de projeto para a captação de recursos.", med: "Por projeto", pts: 7.5 },
+            { num: 10, desc: "Publicação ou organização de livro (com ISBN e Conselho Editorial).", med: "Por produto", pts: 20 },
+            { num: 11, desc: "Autoria ou coautoria de capítulo de livro, de artigo publicado em revista especializada, jornal científico ou periódico.", med: "Por publicação", pts: 7.5 },
+            { num: 12, desc: "Apresentação de trabalho em congresso, seminário ou outros eventos.", med: "Por produto", pts: 4.5 },
+            { num: 13, desc: "Produção de material técnico, científico, metodológico ou administrativo estruturado que visa à difusão do conhecimento.", med: "Por produto", pts: 4.5 },
+            { num: 14, desc: "Participação em atividade de avaliação do projeto de ensino, pesquisa, extensão ou inovação.", med: "Por projeto", pts: 4.5 },
+            { num: 15, desc: "Participação em atividade de difusão ou apoio à formação institucional (expositor, facilitador, colaborador).", med: "Por evento", pts: 3 },
+            { num: 16, desc: "Atuação como instrutor, tutor, palestrante, autor técnico ou orientador em ação formativa estruturada.", med: "Por curso", pts: 4.5 },
+            { num: 17, desc: "Atuação na coordenação/mediação de fórum, congresso, mesa-redonda, simpósio, seminário, oficina e outros eventos.", med: "Por evento", pts: 4.5 },
+            { num: 18, desc: "Exercício de atividade de orientation ou coorientação de trabalho de conclusão de curso em diferentes modalidades de ensino.", med: "Por evento", pts: 7.5 },
+            { num: 19, desc: "Autoria de obra artística ou cultural registrada.", med: "Por produto", pts: 3 },
+            { num: 20, desc: "Atuação no enfrentamento de situações de surto, epidemias e pandemia.", med: "Por mês", pts: 1 }
+        ]}
+    ];
+
+    const appContent = document.getElementById('app-content');
+    
+    db.forEach((req, index) => {
+        let displayClass = index === 0 ? "active" : "";
+        
+        let html = `<div class="tab-content ${displayClass}" id="req-${req.id}">
+            <div class="req-header">
+                <i class="fa-solid fa-folder-open"></i> 
+                <span>${req.titulo}</span>
+            </div>`;
+        
+        req.itens.forEach(item => {
+            html += `
+            <div class="item-card">
+                <div class="item-header">
+                    <div class="item-desc">${item.num}. ${item.desc}</div>
+                    <div class="item-badge">${item.pts.toString().replace('.', ',')} pts</div>
+                </div>
+                <div class="item-footer">
+                    <div class="item-medida"><i class="fa-solid fa-scale-balanced"></i> ${item.med}</div>
+                    <div class="stepper">
+                        <button onclick="changeVal(this, -1)">-</button>
+                        <input type="number" class="qtd-input" value="0" data-req="${req.id}" data-pts="${item.pts}" readonly>
+                        <button onclick="changeVal(this, 1)">+</button>
+                    </div>
+                </div>
+            </div>`;
+        });
+        html += `</div>`;
+        appContent.innerHTML += html;
+    });
+
+    function openTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+
+    function toggleSheet() {
+        document.getElementById('bottomSheet').classList.toggle('expanded');
+    }
+
+    function toggleTheme() {
+        const body = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        if (body.getAttribute('data-theme') === 'dark') {
+            body.removeAttribute('data-theme');
+            icon.className = 'fa-solid fa-moon';
+        } else {
+            body.setAttribute('data-theme', 'dark');
+            icon.className = 'fa-solid fa-sun';
+        }
+    }
+
+    function changeVal(btn, calc) {
+        let input = btn.parentElement.querySelector('input');
+        let val = parseInt(input.value) + calc;
+        if(val < 0) val = 0;
+        input.value = val;
+        processarRSC();
+    }
+
+    function limparCalculo() {
+        document.querySelectorAll('.qtd-input').forEach(i => i.value = 0);
+        processarRSC();
+        document.getElementById('bottomSheet').classList.remove('expanded');
+    }
+
+    function processarRSC() {
+        let totalPts = 0;
+        let diffCrit = 0;
+        let reqs = new Set();
+
+        document.querySelectorAll('.qtd-input').forEach(input => {
+            let q = parseInt(input.value);
+            if(q > 0) {
+                totalPts += q * parseFloat(input.getAttribute('data-pts'));
+                diffCrit += q;
+                reqs.add(input.getAttribute('data-req'));
+            }
+        });
+
+        document.getElementById('res-pts').innerText = totalPts.toFixed(1).replace('.0', '');
+        document.getElementById('res-criterios').innerText = diffCrit;
+        
+        document.querySelectorAll('.val-pts').forEach(el => el.innerText = totalPts.toFixed(1).replace('.0', ''));
+        document.querySelectorAll('.val-crit').forEach(el => el.innerText = diffCrit);
+
+        const temII = reqs.has("II");
+        const temIV = reqs.has("IV");
+        const temV = reqs.has("V");
+        const temVI = reqs.has("VI");
+        
+        const travaV_VI = temIV || temV || temVI;
+        const travaIV = temII || travaV_VI;
+
+        let L1 = totalPts >= 10 && diffCrit >= 1;
+        let L2 = totalPts >= 15 && diffCrit >= 2;
+        let L3 = totalPts >= 25 && diffCrit >= 2;
+        let L4 = totalPts >= 30 && diffCrit >= 3 && travaIV;
+        let L5 = totalPts >= 52 && diffCrit >= 5 && travaV_VI;
+        let L6 = totalPts >= 75 && diffCrit >= 7 && temVI;
+
+        document.getElementById('check-1').className = `fa-solid fa-circle-check ${L1 ? 'active' : ''}`;
+        document.getElementById('check-2').className = `fa-solid fa-circle-check ${L2 ? 'active' : ''}`;
+        document.getElementById('check-3').className = `fa-solid fa-circle-check ${L3 ? 'active' : ''}`;
+        document.getElementById('check-4').className = `fa-solid fa-circle-check ${L4 ? 'active' : ''}`;
+        document.getElementById('check-5').className = `fa-solid fa-circle-check ${L5 ? 'active' : ''}`;
+        document.getElementById('check-6').className = `fa-solid fa-circle-check ${L6 ? 'active' : ''}`;
+
+        let statusTxt = "Nenhum";
+        let color = "var(--text-main)";
+        
+        if(L6) { statusTxt = "RSC VI <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Doutorado)</span>"; color = "var(--success)"; }
+        else if(L5) { statusTxt = "RSC V <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Mestrado)</span>"; color = "var(--success)"; }
+        else if(L4) { statusTxt = "RSC IV <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Especialização)</span>"; color = "var(--success)"; }
+        else if(L3) { statusTxt = "RSC III <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Graduação)</span>"; color = "var(--success)"; }
+        else if(L2) { statusTxt = "RSC II <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Ens. Médio)</span>"; color = "var(--success)"; }
+        else if(L1) { statusTxt = "RSC I <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Ens. Fund.)</span>"; color = "var(--success)"; }
+
+        document.getElementById('res-nivel').innerHTML = statusTxt;
+        document.getElementById('res-nivel').style.color = color;
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('PWA: Service Worker registrado com sucesso!', reg))
+            .catch(err => console.log('PWA: Falha ao registrar o Service Worker', err));
+        });
+    }
+</script>
+</body>
+</html>
