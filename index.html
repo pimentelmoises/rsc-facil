@@ -151,13 +151,12 @@
 </div>
 
 <script>
-    // BASE DE DADOS ATUALIZADA - DECRETO Nº 13.048/2026
     const db = [
         { id: "I", titulo: "Participação em grupos, comissões, comitês, núcleos, representações ou similares", itens: [
             { num: 1, desc: "Exercício do mandato como membro de conselhos superiores e conselhos de unidades e órgãos colegiados da Instituição Federal de Ensino", med: "Por ano ou fração > 6 meses", pts: 3 },
             { num: 2, desc: "Coordenação ou presidência de núcleos, representações, grupos de trabalho ou similares, comissões ou comitês previstos no âmbito da administração pública", med: "Por designação", pts: 4.5 },
             { num: 3, desc: "Participação como membro de núcleos, representações, grupos de trabalho ou similares, comissões ou comitês previstos no âmbito da administração pública", med: "Por designação", pts: 3 },
-            { num: 4, desc: "Participação como defensor dativo ou como membro de equipe designada em processos de apuração de materialidade e responsabilidade", med: "Por designação", pts: 3 }, // Corrigido de 15 para 3
+            { num: 4, desc: "Participação como defensor dativo ou como membro de equipe designada em processos de apuração de materialidade e responsabilidade", med: "Por designação", pts: 3 },
             { num: 5, desc: "Atuação em atividades de organização, fiscalização, execução de exame de seleção, vestibular ou concursos", med: "Por designação", pts: 4.5 },
             { num: 6, desc: "Atuação em atividades de elaboração, revisão e/ou correção de provas de exame de seleção, vestibular ou concursos", med: "Por designação", pts: 3 },
             { num: 7, desc: "Exercício de mandato em entidade sindical da categoria", med: "Por ano ou fração > 6 meses", pts: 1.5 },
@@ -170,11 +169,11 @@
             { num: 2, desc: "Participação em atividades técnicas e/ou especializadas em projetos", med: "Por projeto", pts: 4.5 },
             { num: 3, desc: "Participação em comissão ou conselho editorial de livros, revistas ou publicações científicas", med: "Por mandato", pts: 7.5 },
             { num: 4, desc: "Participação em atividade de Cooperação Técnica Interinstitucional em projetos institucionais", med: "Por projeto", pts: 3 },
-            { num: 5, desc: "Participação em atividades de orientação, tutoria, preceptoria ou supervisão", med: "Por designação", pts: 3 },
+            { num: 5, desc: "Participação em atividades de orientation, tutoria, preceptoria ou supervisão", med: "Por designação", pts: 3 },
             { num: 6, desc: "Participação em atividades de produção ou reformulação de material acessível ou técnico de referência", med: "Por produto", pts: 3 },
             { num: 7, desc: "Participação em atividade de avaliação de trabalho ou atuação como jurado em eventos", med: "Por evento", pts: 3 },
             { num: 8, desc: "Participação em atividade institucional de produção audiovisual, artística, exposição, podcast", med: "Por projeto", pts: 3 },
-            { num: 9, desc: "Participação em programas de formação continuada e/ou ações de desenvolvimento de competências", med: "Por capacitação", pts: 1 }, // Corrigido de 3 para 1
+            { num: 9, desc: "Participação em programas de formação continuada e/ou ações de desenvolvimento de competências", med: "Por capacitação", pts: 1 },
             { num: 10, desc: "Desempenho de atividade técnica especializada, formalmente reconhecida", med: "Por ano ou fração > 6 meses", pts: 1 },
             { num: 11, desc: "Participação em capacitação, fórum, oficina, workshop e congresso", med: "Por evento", pts: 1 }
         ]},
@@ -209,7 +208,6 @@
             { num: 3, desc: "Participação em transferência de tecnologia, licenciamento ou exploração de ativo", med: "Por produto", pts: 20 },
             { num: 4, desc: "Conclusão de curso de educação formal superior ao exigido para o ingresso", med: "Por curso", pts: 15 },
             { num: 5, desc: "Participação relevante na implantação ou desenvolvimento de produto, projeto, processo", med: "Por produto", pts: 15 },
-            // O item antigo 6 (Certificação Profissional) foi removido no novo decreto. Os números abaixo foram reajustados.
             { num: 6, desc: "Atuação em atividade de liderança ou vice-liderança de grupo de pesquisa ou extensão", med: "Por grupo de pesquisa", pts: 7.5 },
             { num: 7, desc: "Participação como membro em grupo de pesquisa devidamente registrado", med: "Por projeto", pts: 3 },
             { num: 8, desc: "Aprovação de projeto para a captação de recursos", med: "Por projeto", pts: 7.5 },
@@ -220,8 +218,8 @@
             { num: 13, desc: "Avaliação do projeto de ensino e/ou pesquisa e/ou extensão e/ou inovação", med: "Por projeto", pts: 4.5 },
             { num: 14, desc: "Participação em atividade de difusão ou apoio à formação institucional", med: "Por evento", pts: 3 },
             { num: 15, desc: "Atuação formalmente autorizada como instrutor, tutor, palestrante, autor técnico", med: "Por curso", pts: 4.5 },
-            { num: 16, desc: "Atuação na coordenação de congresso, simpósio ou seminário", med: "Por evento", pts: 3.5 }, // Corrigido de 4.5 para 3.5
-            { num: 17, desc: "Exercício de atividade de coorientação de trabalho de conclusão de curso", med: "Por evento", pts: 4.5 }, // Corrigido de 7.5 para 4.5
+            { num: 16, desc: "Atuação na coordenação de congresso, simpósio ou seminário", med: "Por evento", pts: 3.5 },
+            { num: 17, desc: "Exercício de atividade de coorientação de trabalho de conclusão de curso", med: "Por evento", pts: 4.5 },
             { num: 18, desc: "Autoria de obra artística ou cultural registrada", med: "Por produto", pts: 3 },
             { num: 19, desc: "Atuação institucional no enfrentamento de situações de surto, epidemia", med: "Por mês", pts: 1 }
         ]}
@@ -298,13 +296,13 @@
 
         let statusTxt = "Nenhum"; let color = "var(--text-main)";
         
-        // CORRESPONDÊNCIAS DE ESCOLARIDADE ATUALIZADAS (ART 5º, §1º)
-        if(L6) { statusTxt = "RSC VI <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Mestrado)</span>"; color = "var(--success)"; }
-        else if(L5) { statusTxt = "RSC V <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Especialização)</span>"; color = "var(--success)"; }
-        else if(L4) { statusTxt = "RSC IV <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Graduação)</span>"; color = "var(--success)"; }
-        else if(L3) { statusTxt = "RSC III <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Ens. Médio)</span>"; color = "var(--success)"; }
-        else if(L2) { statusTxt = "RSC II <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (Ens. Fund.)</span>"; color = "var(--success)"; }
-        else if(L1) { statusTxt = "RSC I <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (< Ens. Fund.)</span>"; color = "var(--success)"; }
+        // Exibindo as porcentagens de Incentivo à Qualificação (Decreto 13.048/2026)
+        if(L6) { statusTxt = "RSC VI <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (75%)</span>"; color = "var(--success)"; }
+        else if(L5) { statusTxt = "RSC V <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (52%)</span>"; color = "var(--success)"; }
+        else if(L4) { statusTxt = "RSC IV <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (30%)</span>"; color = "var(--success)"; }
+        else if(L3) { statusTxt = "RSC III <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (25%)</span>"; color = "var(--success)"; }
+        else if(L2) { statusTxt = "RSC II <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (15%)</span>"; color = "var(--success)"; }
+        else if(L1) { statusTxt = "RSC I <span style='font-size:14px; font-weight:600; color:var(--text-muted)'> (10%)</span>"; color = "var(--success)"; }
 
         document.getElementById('res-nivel').innerHTML = statusTxt; document.getElementById('res-nivel').style.color = color;
     }
