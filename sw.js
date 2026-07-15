@@ -1,5 +1,5 @@
 // Mude o número da versão sempre que fizer uma grande atualização (ex: v2, v3, v4)
-const CACHE_NAME = 'rsc-facil-v3'; 
+const CACHE_NAME = 'rsc-facil-v4'; 
 
 const urlsToCache = [
     './',
